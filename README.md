@@ -110,6 +110,7 @@ rugcheck/
   memo.py        # text / JSON / HTML report rendering + attribution
   cli.py         # command-line interface
 demo/index.html  # generated sample HTML report (demo data)
+examples/        # live sample output (Bonk, 12 Dec 2026 snapshot)
 tests/           # unit tests for the rubric
 docs/screenshots/
 ```

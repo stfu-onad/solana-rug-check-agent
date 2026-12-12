@@ -51,15 +51,20 @@ def score_token(address: str, mode: str, token: dict, info: dict,
     price = _f(t.get("price_usd"))
     liquidity = _f(t.get("total_reserve_in_usd")) or _f(pool.get("reserve_in_usd"))
     volume24 = _f((t.get("volume_usd") or {}).get("h24"))
-    change24 = _f((t.get("price_change_percentage") or {}).get("h24"))
+    change24 = _f((t.get("price_change_percentage") or {}).get("h24")) or \
+        _f((pool.get("price_change_percentage") or {}).get("h24"))
     gt_score = _f(i.get("gt_score"), -1)
     holder_count = int(_f((i.get("holders") or {}).get("count")))
     top10 = sum(_f(h.get("percentage")) for h in holder_rows[:10])
     if not top10:
         top10 = _f(((i.get("holders") or {}).get("distribution_percentage") or {}).get("top_10"))
-    mint_auth = i.get("mint_authority")
-    freeze_auth = i.get("freeze_authority")
-    honeypot = bool(i.get("is_honeypot"))
+    # Live API: authority is "no" when revoked, an address when active;
+    # is_honeypot may be true/false/"unknown".
+    def _authority(v):
+        return v if v and str(v).lower() not in ("no", "false", "none") else None
+    mint_auth = _authority(i.get("mint_authority"))
+    freeze_auth = _authority(i.get("freeze_authority"))
+    honeypot = i.get("is_honeypot") is True or str(i.get("is_honeypot")).lower() == "yes"
 
     r.facts = {
         "price_usd": price, "liquidity_usd": liquidity, "volume_24h_usd": volume24,

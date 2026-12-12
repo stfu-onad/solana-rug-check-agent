@@ -1,0 +1,31 @@
+Live sample output — generated 2026-12-12 via CoinGecko Onchain API (Analyst key from env COINGECKO_API_KEY).
+Token: Bonk (BONK). Point-in-time snapshot; re-run the CLI for current data.
+
+RUG-CHECK MEMO
+Bonk (Bonk) — DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+Score: 78/100   Verdict: PASS
+
+Price $1.89394e-06 (+3.36% 24h) · Liquidity $1,261,355 · 24h volume $240,262 · FDV $166,655,782
+Top pool: Bonk / SOL (created 2026-05-01T00:00:04Z)
+Holders: 1,015,316 · top-10 share 40.38%
+Mint authority: revoked · Freeze authority: revoked · Honeypot: no
+
+Rubric (every figure cites its CoinGecko endpoint):
+  [25/25] Liquidity depth: total DEX reserve $1,261,355
+        source: GET /onchain/networks/solana/tokens/{address}?include=top_pools
+  [10/25] Holder concentration: top-10 holders own 40.38% across 1,015,316 holders
+        source: GET /onchain/networks/solana/tokens/{address}/top_holders
+  [25/25] Authorities & honeypot: mint & freeze authority revoked, no honeypot flag
+        source: GET /onchain/networks/solana/tokens/{address}/info
+  [8.2/15] CoinGecko GT score: GT score 54.5/100
+        source: GET /onchain/networks/solana/tokens/{address}/info
+  [10/10] Trading activity: 24h volume $240,262 = 0.19x liquidity, price +3.36% 24h
+        source: GET /onchain/networks/solana/tokens/{address}?include=top_pools
+
+Trending Solana comparables (context, not endorsement):
+  Punch / SOL: reserve $372,450, 24h volume $5,007,411  [GET /onchain/networks/solana/trending_pools]
+  BEAT / SOL: reserve $74,587, 24h volume $7,101,454  [GET /onchain/networks/solana/trending_pools]
+  CALYPSO / ANT: reserve $127,666, 24h volume $7,499,193  [GET /onchain/networks/solana/trending_pools]
+
+Data by CoinGecko API — https://www.coingecko.com/en/api
+Not financial advice. Verify on-chain before any trade.

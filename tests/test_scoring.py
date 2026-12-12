@@ -55,3 +55,14 @@ class TestScoring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLiveShapes(unittest.TestCase):
+    def test_authority_no_and_honeypot_unknown(self):
+        info = copy.deepcopy(mock_data.token_info(ADDR))
+        info["data"]["attributes"].update(
+            mint_authority="no", freeze_authority="no", is_honeypot="unknown")
+        r = report(info=info)
+        self.assertEqual(r.flags, [])
+        self.assertIsNone(r.facts["mint_authority"])
+        self.assertFalse(r.facts["is_honeypot"])
