@@ -21,10 +21,30 @@ class CoinGeckoError(RuntimeError):
     pass
 
 
+def _key_from_dotenv(path: str = ".env") -> str:
+    """Read COINGECKO_API_KEY from a local .env (setup step in the README).
+
+    Only that one variable is read; placeholders from .env.example are
+    ignored so a copied-but-unedited file still runs in demo mode.
+    """
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line.startswith("COINGECKO_API_KEY="):
+                    value = line.split("=", 1)[1].strip().strip("'\"")
+                    if value and "your" not in value.lower() and "<" not in value:
+                        return value
+    except OSError:
+        pass
+    return ""
+
+
 class CoinGeckoClient:
     def __init__(self, api_key: str | None = None, demo: bool = False):
-        self.demo = demo or not (api_key or os.environ.get("COINGECKO_API_KEY"))
-        self.api_key = api_key or os.environ.get("COINGECKO_API_KEY", "")
+        key = api_key or os.environ.get("COINGECKO_API_KEY") or _key_from_dotenv()
+        self.demo = demo or not key
+        self.api_key = key
 
     @property
     def mode(self) -> str:

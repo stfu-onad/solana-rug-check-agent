@@ -8,7 +8,11 @@ it came from** — no invented numbers.
 > Built during the **CoinGecko × Superteam "Long Tail" hackathon, AI Agents
 > track** (build window 1–15 Dec 2026). New project, built from scratch.
 
-![CLI memo (demo data)](docs/screenshots/cli-memo-demo.png)
+![CLI memo (live Bonk snapshot, 12 Dec 2026)](docs/screenshots/cli-memo-live-bonk.png)
+
+![HTML report (live Bonk snapshot, 12 Dec 2026)](docs/screenshots/html-report-live-bonk.png)
+
+![CLI memo (demo data, no key needed)](docs/screenshots/cli-memo-demo.png)
 
 ## What it checks
 
@@ -30,15 +34,21 @@ market comparables and explicit red flags.
 Requirements: Python 3.10+ (standard library only, no dependencies).
 
 ```bash
-git clone <this-repo>
-cd rug-check-agent
+git clone https://github.com/stfu-onad/solana-rug-check-agent.git
+cd solana-rug-check-agent
 cp .env.example .env   # add your COINGECKO_API_KEY (never commit it)
-export COINGECKO_API_KEY=...   # or load .env in your shell
+python3 -m rugcheck --demo   # works immediately, no key needed
 ```
 
-No key yet? It still runs: without `COINGECKO_API_KEY` (or with `--demo`) the
-agent uses bundled sample data that mirrors the API response shapes, and every
-output is clearly labelled **DEMO DATA — not live**.
+The key is read from the `COINGECKO_API_KEY` environment variable or from a
+local `.env` file (see `.env.example`). No key yet? It still runs: without a
+key (or with `--demo`) the agent uses bundled sample data that mirrors the API
+response shapes, and every output is clearly labelled **DEMO DATA — not live**.
+
+A live sample run against Bonk (12 Dec 2026 snapshot, score 78/100 PASS) is in
+[`examples/live-bonk-memo.txt`](examples/live-bonk-memo.txt) with its HTML
+report in [`examples/live-bonk-report.html`](examples/live-bonk-report.html).
+Demo video script: [`docs/demo-video-script.md`](docs/demo-video-script.md).
 
 ## Usage
 
@@ -112,7 +122,7 @@ rugcheck/
 demo/index.html  # generated sample HTML report (demo data)
 examples/        # live sample output (Bonk, 12 Dec 2026 snapshot)
 tests/           # unit tests for the rubric
-docs/screenshots/
+docs/screenshots/  # README screenshots (scripts/make_screenshots.py)
 ```
 
 ## Disclaimer

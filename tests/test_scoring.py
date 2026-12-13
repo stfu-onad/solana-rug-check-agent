@@ -3,6 +3,8 @@ import unittest
 
 from rugcheck import mock_data
 from rugcheck.cli import run
+from rugcheck.coingecko import _key_from_dotenv
+from rugcheck.memo import fmt_price
 from rugcheck.scoring import score_token
 
 ADDR = mock_data.DEMO_ADDRESS
@@ -66,3 +68,23 @@ class TestLiveShapes(unittest.TestCase):
         self.assertEqual(r.flags, [])
         self.assertIsNone(r.facts["mint_authority"])
         self.assertFalse(r.facts["is_honeypot"])
+
+
+class TestPolish(unittest.TestCase):
+    def test_fmt_price_no_scientific_notation(self):
+        self.assertEqual(fmt_price(1.89394e-06), "0.000001894")
+        self.assertEqual(fmt_price(0.004213), "0.004213")
+        self.assertEqual(fmt_price(1234.5), "1,234.5")
+        self.assertEqual(fmt_price(0), "0")
+
+    def test_dotenv_key_and_placeholder(self):
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, ".env")
+            with open(path, "w") as fh:
+                fh.write("COINGECKO_API_KEY=your-key-here\n")
+            self.assertEqual(_key_from_dotenv(path), "")
+            with open(path, "w") as fh:
+                fh.write("# comment\nCOINGECKO_API_KEY=abc123\n")
+            self.assertEqual(_key_from_dotenv(path), "abc123")
+            self.assertEqual(_key_from_dotenv(os.path.join(d, "missing")), "")

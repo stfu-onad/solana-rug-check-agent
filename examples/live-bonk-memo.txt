@@ -5,7 +5,7 @@ RUG-CHECK MEMO
 Bonk (Bonk) — DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 Score: 78/100   Verdict: PASS
 
-Price $1.89394e-06 (+3.36% 24h) · Liquidity $1,261,355 · 24h volume $240,262 · FDV $166,655,782
+Price $0.000001894 (+3.36% 24h) · Liquidity $1,261,355 · 24h volume $240,262 · FDV $166,655,782
 Top pool: Bonk / SOL (created 2026-05-01T00:00:04Z)
 Holders: 1,015,316 · top-10 share 40.38%
 Mint authority: revoked · Freeze authority: revoked · Honeypot: no
