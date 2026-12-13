@@ -94,7 +94,7 @@ HTML report are computed entirely from these calls
 | `GET /onchain/networks/solana/tokens/{address}/top_holders` | largest holders and their % (Analyst plan+) | holder-concentration check |
 | `GET /onchain/networks/solana/trending_pools` | trending Solana pools | market comparables in the memo |
 
-The API key is read only from the `COINGECKO_API_KEY` environment variable
+The API key is read only from the `COINGECKO_API_KEY` environment variable or a local `.env`
 (see `.env.example`); it is never hardcoded or committed.
 
 **Attribution:** Data by [CoinGecko API](https://www.coingecko.com/en/api) —
